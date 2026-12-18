@@ -8,6 +8,7 @@ dependencies = [
     "django-filter>=26.2",
     "djangorestframework>=3.18.3",
     "pillow>=13.0.0",
+    "python-dotenv>=1.2.4",
 ]
 
 [dependency-groups]
