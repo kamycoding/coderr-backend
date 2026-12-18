@@ -9,3 +9,25 @@ dependencies = [
     "djangorestframework>=3.18.3",
     "pillow>=13.0.0",
 ]
+
+[dependency-groups]
+dev = [
+    "bandit>=1.9.4",
+    "coverage>=7.18.0",
+    "pip-audit>=2.10.1",
+    "pre-commit>=4.7.0",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+    
