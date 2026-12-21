@@ -30,7 +30,9 @@ SECRET_KEY = os.environ["SECRET_KEY"]
 DEBUG = os.getenv("DEBUG", "False").lower() == "true"
 
 ALLOWED_HOSTS = [
-    host.strip() for host in os.getenv("ALLOWED_HOSTS", "").split(",") if host.strip()
+    host.strip()
+    for host in os.getenv("ALLOWED_HOSTS", "").split(",")
+    if host.strip()
 ]
 
 
@@ -99,23 +101,14 @@ DATABASES = {
 
 # Password validation
 
-AUTH_PASSWORD_VALIDATORS = [
-    {
-        "NAME": (
-            "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"
-        ),
-    },
-    {
-        "NAME": ("django.contrib.auth.password_validation.MinimumLengthValidator"),
-    },
-    {
-        "NAME": ("django.contrib.auth.password_validation.CommonPasswordValidator"),
-    },
-    {
-        "NAME": ("django.contrib.auth.password_validation.NumericPasswordValidator"),
-    },
-]
+VALIDATORS_MODULE = "django.contrib.auth.password_validation"
 
+AUTH_PASSWORD_VALIDATORS = [
+    {"NAME": f"{VALIDATORS_MODULE}.UserAttributeSimilarityValidator"},
+    {"NAME": f"{VALIDATORS_MODULE}.MinimumLengthValidator"},
+    {"NAME": f"{VALIDATORS_MODULE}.CommonPasswordValidator"},
+    {"NAME": f"{VALIDATORS_MODULE}.NumericPasswordValidator"},
+]
 
 # Internationalization
 
