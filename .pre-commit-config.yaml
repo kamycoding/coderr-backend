@@ -1,0 +1,28 @@
+repos:
+  - repo: local
+    hooks:
+      - id: uv-lock
+        name: Dependency lockfile
+        entry: uv lock --check
+        language: system
+        pass_filenames: false
+        files: '^(pyproject\.toml|uv\.lock)$'
+
+      - id: ruff-check
+        name: Ruff lint
+        entry: uv run --locked ruff check
+        language: system
+        types: [python]
+
+      - id: ruff-format
+        name: Ruff format
+        entry: uv run --locked ruff format --check
+        language: system
+        types: [python]
+
+      - id: bandit
+        name: Bandit security check
+        entry: uv run --locked bandit
+        language: system
+        types: [python]
+        exclude: '(^|/)(tests/|test_.*\.py$|tests\.py$)'
